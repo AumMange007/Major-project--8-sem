@@ -18,7 +18,6 @@ import NotFoundPage from "../pages/NotFoundPage.jsx";
 import PostAdPage from "../pages/PostAdPage.jsx";
 import RegisterPage from "../pages/RegisterPage.jsx";
 
-/** All routes in one place. Access rules live in ProtectedRoute / GuestRoute. */
 export default function App() {
   return (
     <Routes>
@@ -27,12 +26,16 @@ export default function App() {
         <Route index element={<HomePage />} />
         <Route path="browse" element={<BrowsePage />} />
 
-        {/* Any signed-in user */}
+        {/* Authenticated users only */}
         <Route element={<ProtectedRoute />}>
           <Route path="listings/:id" element={<ListingDetailPage />} />
+          <Route path="dashboard" element={<DashboardPage />} />
+          <Route path="post" element={<PostAdPage />} />
+          <Route path="my-listings" element={<MyListingsPage />} />
+          <Route path="my-listings/:id/edit" element={<EditListingPage />} />
         </Route>
 
-        {/* Admins only; everyone else is sent to the admin login */}
+        {/* Administrators only */}
         <Route
           element={<ProtectedRoute role="admin" redirectTo="/admin/login" />}
         >
@@ -41,15 +44,17 @@ export default function App() {
           <Route path="admin/users" element={<AdminUsersPage />} />
         </Route>
 
+        {/* Unknown routes */}
         <Route path="*" element={<NotFoundPage />} />
       </Route>
 
+      {/* Authentication pages */}
       <Route element={<AuthLayout />}>
-        {/* Signed-in users are bounced away from these */}
         <Route element={<GuestRoute />}>
           <Route path="login" element={<LoginPage />} />
           <Route path="register" element={<RegisterPage />} />
         </Route>
+
         <Route path="admin/login" element={<AdminLoginPage />} />
       </Route>
     </Routes>
