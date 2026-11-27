@@ -1,0 +1,55 @@
+# dependencies
+node_modules/
+
+# environment files (secrets!)
+.env
+.env.*
+!.env.example
+
+# build output
+dist/
+build/
+
+# uploaded files (keep the folders)
+backend/uploads/*
+!backend/uploads/.gitkeep
+backend/uploads/profiles/*
+!backend/uploads/profiles/.gitkeep
+
+# logs and OS/editor files
+*.log
+npm-debug.log*
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Dependencies
+node_modules/
+
+# Environment variables and secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Production builds
+dist/
+build/
+
+# Logs
+*.log
+logs/
+
+# Backups
+*.bak
+*.backup
+
+# Testing
+coverage/
+
+# System and editor files
+.DS_Store
+.vscode/
+.idea/
